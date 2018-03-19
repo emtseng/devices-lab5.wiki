@@ -8,6 +8,8 @@
 
 According to [the documentation](https://www.arduino.cc/en/Reference.AnalogReadResolution) for analogReadResolution(), AVR-based boards like our Arduino Metro Minis have 10-bit ADCs, which corresponds to the 0-1023 range of values we're reading. The Due, Zero and MKR Family boards are 12-bit, corresponding to a range from 0 to 4095.
 
+The range of values we can see spans the entire possible range, which indicates all 10 are being used.
+
 ## Part B. Voltage Varying Sensors
 
 ### 1. IR Distance Sensor
@@ -26,7 +28,9 @@ This is roughly in line with the example behavior on the sensor's datasheet, whe
 
 ### 2. Accelerometer
 
-Readout code:
+![](https://dl.dropboxusercontent.com/s/t7rufpi1bm2tw7l/Accelerometer.jpg?dl=0)
+
+Adapted code:
 
 ```c++
 
@@ -77,3 +81,21 @@ void loop() {
   delay(100);
 }
 ```
+
+## Part C. Rotary Encoder
+
+![](https://dl.dropboxusercontent.com/s/3sa1zqsh6v2ebzh/Rotary-Encoder.jpg?dl=0)
+
+## Part D. Logging values to the EEPROM and reading them back
+
+### State diagram
+
+### Reading and writing values to the Arduino EEPROM
+
+**a. How many byte-sized data samples can you store on the Atmega328? **
+
+The Atmega328 has 1024 bytes of internal EEPROM memory, so it can store 1024 byte-sized data samples.
+
+**b. How would you get your analog data from the ADC to be byte-sized?**
+
+The ADC provides 10-bit data, aka 0-1023 range of analog values. Since 1 byte ~ 8 bits, you could map the 10-bit data to 8 bits (the 0-1023 range to 0-255) by dividing by 4.
