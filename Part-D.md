@@ -16,7 +16,7 @@ I faced a number of issues with getting this data logger to work. First, I attem
 
 In the interest of turning something in, I again switched gears, this time to print values to the LCD. This is also suboptimal, because I think my setup is drawing power away from the LCD backlight, so it's not as user-friendly as I would like. But it does the job. 
 
-The last 5 humidity values are stored in program memory, which on the Arduino is large enough for 5 sets of integers. The LCD plays them back in real time. A state diagram and photo are below.
+The last 5 humidity values are stored in program memory. The LCD plays them back in real time. A state diagram and photo are below.
 
 ![](https://dl.dropboxusercontent.com/s/vcdx50yn70frmkq/StateDiagram.jpg?dl=0)
 
