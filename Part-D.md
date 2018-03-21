@@ -1,5 +1,7 @@
 ### State diagram
 
+
+
 ### Reading and writing values to the Arduino EEPROM
 
 **a. How many byte-sized data samples can you store on the Atmega328?**
@@ -12,11 +14,13 @@ The ADC provides 10-bit data, aka 0-1023 range of analog values. Since 1 byte ~ 
 
 ### Data logger
 
+For this assignment I started out wanting to use the Heartbeat sensor to do pulse monitoring. The pulse sensor seemed to not pick up any values when I put my finger in it, however, so I switched gears to the DHT11 temperature and humidity sensor.
+
 ![](https://dl.dropboxusercontent.com/s/57k0pktb620rc21/TempHumSensor.png?dl=0)
 
 I faced a number of issues with getting this data logger to work. First, I attempted to run it through the Pi using the dataStorage framework and web server provided in the lab. Three days of debugging later, during which TAs provided ample support, I still could not get the Arduino to log values to the csv. Currently the issue seems to be twofold: 1) The DHT library needs to be included in a special way to be recognized by the sensorCode.ino; it's apparently not in the user-supplied libraries folder, or the same folder as the sensorCode. 2) The Arduino is inconsistent in when it is able to log to the dataBase and when it is not. No special sequence of unplugging and plugging it back in seems to work.
 
-In the interest of turning something in, I switched gears to print values to the LCD. This is also suboptimal, because I think my setup is drawing power away from the LCD backlight, so it's not as user-friendly as I would like. But it does the job.
+In the interest of turning something in, I again switched gears, this time to print values to the LCD. This is also suboptimal, because I think my setup is drawing power away from the LCD backlight, so it's not as user-friendly as I would like. But it does the job.
 
 The video is [here on Vimeo](https://vimeo.com/261186582), and the code is below.
 
