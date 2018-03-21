@@ -12,4 +12,47 @@ The ADC provides 10-bit data, aka 0-1023 range of analog values. Since 1 byte ~ 
 
 ### Data logger
 
+![](https://dl.dropboxusercontent.com/s/57k0pktb620rc21/TempHumSensor.png?dl=0)
 
+I faced a number of issues with getting this data logger to work. First, I attempted to run it through the Pi using the dataStorage framework and web server provided in the lab. Three days of debugging later, during which TAs provided ample support, I still could not get the Arduino to log values to the csv. Currently the issue seems to be twofold: 1) The DHT library needs to be included in a special way to be recognized by the sensorCode.ino; it's apparently not in the user-supplied libraries folder, or the same folder as the sensorCode. 2) The Arduino is inconsistent in when it is able to log to the dataBase and when it is not. No special sequence of unplugging and plugging it back in seems to work.
+
+In the interest of turning something in, I switched gears to print values to the LCD. This is also suboptimal, because I think my setup is drawing power away from the LCD backlight, so it's not as user-friendly as I would like. But it does the job.
+
+The video is [here on Vimeo](https://vimeo.com/261186582), and the code is below.
+
+```c++
+#include <dht.h>
+#include <LiquidCrystal.h>
+
+// initialize the library by associating any needed LCD interface pin
+// with the arduino pin number it is connected to
+const int rs = 12, en = 11, d4 = 5, d5 = 4, d6 = 3, d7 = 2;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
+
+dht DHT;
+
+#define DHT11_PIN 7
+
+void setup(){
+  // set up the LCD's number of columns and rows:
+  lcd.begin(16, 2);
+  lcd.print("Hello!");
+  Serial.begin(9600);
+  pinMode(DHT11_PIN, INPUT);
+}
+
+void loop()
+{
+  int chk = DHT.read11(DHT11_PIN);
+  lcd.setCursor(0,0);
+  lcd.print("Temp:");
+  lcd.setCursor(5,0);
+  lcd.print(DHT.temperature);
+  lcd.setCursor(0,1);
+  lcd.print("Hum:");
+  lcd.setCursor(4,1);
+  lcd.print(DHT.humidity);
+  delay(2000);
+}
+
+```
